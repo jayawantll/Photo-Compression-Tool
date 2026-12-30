@@ -1,0 +1,286 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | PhotoCompress</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">P</span>
+            <span>PhotoCompress</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/" class="nav-link">Home</a>
+
+            <a href="/about" class="nav-link">About</a>
+
+            {% if session.get("user_id") %}
+
+                {% if session.get("role") == "admin" %}
+                    <a href="/admin" class="nav-link">Admin Dashboard</a>
+                {% endif %}
+
+                <span class="welcome-user">
+                    Welcome, {{ session.get("username") }}
+                </span>
+
+                <a href="/logout" class="nav-button login-button">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="/login" class="nav-link">Login</a>
+
+                <a href="/register" class="nav-button register-button">
+                    Get Started
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- ABOUT PAGE CONTENT -->
+
+    <main class="about-container">
+
+        <!-- HERO SECTION -->
+
+        <section class="about-hero">
+
+            <span class="about-label">WELCOME TO PHOTOCOMPRESS</span>
+
+            <h1>About PhotoCompress</h1>
+
+            <p>
+                Make your images smaller without losing their beauty.
+                PhotoCompress makes image compression simple, quick and convenient.
+            </p>
+
+            <a href="/" class="about-button">
+                Start Compressing
+            </a>
+
+        </section>
+
+
+        <!-- PROJECT INTRODUCTION -->
+
+        <section class="about-section">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                PhotoCompress is a web-based image compression tool designed
+                to help users reduce the file size of their images easily.
+                It provides a simple interface where users can upload images,
+                crop them, choose their preferred output format and compress
+                them according to their required file size.
+            </p>
+
+            <p>
+                The project aims to make image compression accessible to
+                everyone through an easy-to-use website.
+            </p>
+
+        </section>
+
+
+        <!-- OUR MISSION -->
+
+        <section class="about-highlight">
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to make image compression easy and convenient.
+                We aim to help users manage image sizes while keeping their
+                images clear and suitable for their needs.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="about-section">
+
+            <h2>What You Can Do With PhotoCompress</h2>
+
+            <p class="about-section-description">
+                Useful tools designed to make image compression easier.
+            </p>
+
+            <div class="about-feature-grid">
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">📤</div>
+                    <h3>Easy Image Upload</h3>
+                    <p>
+                        Upload your JPG, PNG or WEBP images through
+                        a simple upload interface.
+                    </p>
+                </div>
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">✂️</div>
+                    <h3>Image Cropping</h3>
+                    <p>
+                        Crop your image and keep only the area
+                        you want before compression.
+                    </p>
+                </div>
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">📦</div>
+                    <h3>Image Compression</h3>
+                    <p>
+                        Reduce image file size according to
+                        your selected target size.
+                    </p>
+                </div>
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">🖼️</div>
+                    <h3>Multiple Formats</h3>
+                    <p>
+                        Choose between JPEG, PNG and WEBP
+                        for your compressed image.
+                    </p>
+                </div>
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">⬇️</div>
+                    <h3>Download Images</h3>
+                    <p>
+                        Download your compressed image
+                        after the compression process.
+                    </p>
+                </div>
+
+                <div class="about-feature-card">
+                    <div class="about-feature-icon">⚙️</div>
+                    <h3>Admin Dashboard</h3>
+                    <p>
+                        Administrators can monitor registered
+                        accounts and compression activity.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="about-section">
+
+            <h2>How PhotoCompress Works</h2>
+
+            <div class="about-steps">
+
+                <div class="about-step">
+                    <span>01</span>
+                    <h3>Upload</h3>
+                    <p>
+                        Select and upload the image you want to compress.
+                    </p>
+                </div>
+
+                <div class="about-step">
+                    <span>02</span>
+                    <h3>Customize</h3>
+                    <p>
+                        Crop your image and choose the target size
+                        and output format.
+                    </p>
+                </div>
+
+                <div class="about-step">
+                    <span>03</span>
+                    <h3>Compress</h3>
+                    <p>
+                        Let PhotoCompress reduce the image file size.
+                    </p>
+                </div>
+
+                <div class="about-step">
+                    <span>04</span>
+                    <h3>Download</h3>
+                    <p>
+                        View the compression results and download
+                        your compressed image.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNOLOGIES -->
+
+        <section class="about-highlight technology-section">
+
+            <h2>Technologies We Use</h2>
+
+            <p>
+                PhotoCompress is developed using the following technologies:
+            </p>
+
+            <div class="technology-list">
+
+                <span>Python</span>
+                <span>Flask</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>MySQL</span>
+                <span>Pillow</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER MESSAGE -->
+
+        <section class="about-ending">
+
+            <h2>Thank You for Visiting!</h2>
+
+            <p>
+                Start using PhotoCompress and make your image
+                compression process easier.
+            </p>
+
+            <a href="/" class="about-button">
+                Compress an Image
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

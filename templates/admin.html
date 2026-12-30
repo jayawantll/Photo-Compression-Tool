@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | PhotoCompress</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">P</span>
+            <span>PhotoCompress Admin</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <span class="welcome-user">
+                Admin: {{ session.get("username") }}
+            </span>
+            <a href="/logout" class="nav-button login-button">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="admin-container">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Manage and monitor your PhotoCompress application.</p>
+
+
+        <!-- ACCOUNT STATISTICS -->
+
+        <div class="admin-stats">
+
+            <div class="admin-card">
+                <h3>Total Accounts</h3>
+                <h2>{{ total_accounts }}</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Registered Users</h3>
+                <h2>{{ total_users }}</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Administrators</h3>
+                <h2>{{ total_admins }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- COMPRESSION STATISTICS -->
+
+        <section class="admin-table-section">
+
+            <h2>Compression Overview</h2>
+
+            <div class="admin-stats">
+
+                <div class="admin-card">
+                    <h3>Total Compressed Photos</h3>
+                    <h2>{{ total_compressions }}</h2>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Total Storage Saved</h3>
+                    <h2>
+                        {{ "%.2f"|format(total_saved / 1024) }} KB
+                    </h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENTLY REGISTERED ACCOUNTS -->
+
+        <section class="admin-table-section">
+
+            <h2>Recently Registered Accounts</h2>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in recent_users %}
+
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                <span class="role-badge">
+                                    {{ user.role }}
+                                </span>
+                            </td>
+                            <td>{{ user.created_at }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No users registered yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT COMPRESSION HISTORY -->
+
+        <section class="admin-table-section">
+
+            <h2>Recent Compression History</h2>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Original Image</th>
+                            <th>Compressed Image</th>
+                            <th>Original Size</th>
+                            <th>Compressed Size</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in recent_compressions %}
+
+                        <tr>
+                            <td>{{ item.id }}</td>
+
+                            <td>{{ item.username }}</td>
+
+                            <td>{{ item.original_filename }}</td>
+
+                            <td>{{ item.compressed_filename }}</td>
+
+                            <td>
+                                {{ "%.2f"|format(item.original_size / 1024) }} KB
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(item.compressed_size / 1024) }} KB
+                            </td>
+
+                            <td>{{ item.created_at }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                No compression history available yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

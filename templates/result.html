@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compression Results - PhotoCompress</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PhotoCompress</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Compression Completed!</h1>
+
+        <p>Your image has been successfully compressed.</p>
+
+        <div class="upload-box result-box">
+
+            <h2>Compression Results</h2>
+
+            <div class="result-stats">
+
+                <div class="result-item">
+                    <h3>Original Size</h3>
+                    <p>{{ original_size }} KB</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>Compressed Size</h3>
+                    <p>{{ compressed_size }} KB</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>Space Saved</h3>
+                    <p>{{ saved_size }} KB</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>Size Reduction</h3>
+                    <p>{{ compression_percentage }}%</p>
+                </div>
+
+            </div>
+
+            <h2>Compressed Image Preview</h2>
+
+            <img
+                src="{{ url_for('static', filename='compressed/' + compressed_image) }}"
+                alt="Compressed Image"
+                class="result-image"
+            >
+
+            <div class="result-actions">
+
+                   <a href="{{ url_for('static', filename='compressed/' + compressed_image) }}"
+   download>
+    Download Compressed Image
+</a>
+                <a class="home-btn" href="/">
+                    Compress Another Image
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
+

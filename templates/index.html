@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Photo Compression Tool</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">P</span>
+            <span>PhotoCompress</span>
+        </a>
+
+        <div class="nav-links">
+
+           {% if session.get("user_id") %}
+
+    {% if session.get("role") == "admin" %}
+        <a href="/admin" class="nav-link">Admin Dashboard</a>
+    {% endif %}
+
+    <span class="welcome-user">
+        Welcome, {{ session.get("username") }}
+    </span>
+
+    <a href="/logout" class="nav-button login-button">Logout</a>
+
+{% else %}
+
+    <a href="/login" class="nav-link">Login</a>
+    <a href="/register" class="nav-button register-button">Get Started</a>
+
+{% endif %}
+        </div>
+
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="hero">
+
+        <h1>Compress Your Images Easily</h1>
+
+        <p>
+            Reduce image file size while maintaining good image quality.
+            Upload your JPG, PNG or WEBP image to get started.
+        </p>
+
+
+        <!-- Upload Box -->
+        <div class="upload-box">
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                    required
+                >
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h2>Upload Your Image</h2>
+
+                    <p>Choose an image from your device</p>
+
+                    <button type="button" id="chooseImageButton">
+                        Browse Images
+                    </button>
+
+                    <small>Supports JPG, PNG and WEBP</small>
+
+                </div>
+
+                <div class="preview-container" id="previewContainer" hidden>
+
+                    <img
+                        id="imagePreview"
+                        alt="Selected image preview"
+                    >
+
+                    <div class="file-info">
+                        <strong id="fileName"></strong>
+                        <span>Image selected successfully</span>
+                    </div>
+
+                    <button type="button" id="removeImageButton">
+                        Remove
+                    </button>
+
+                </div>
+
+                <button type="submit" id="uploadButton">
+                    Upload Image
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+<!-- FEATURES -->
+
+<!-- SHORT ABOUT SECTION BELOW UPLOAD BOX -->
+
+<section class="home-about">
+
+    <div class="home-about-heading">
+
+        <span class="home-about-label">ABOUT PHOTOCOMPRESS</span>
+
+        <h2>Make Image Compression Simple</h2>
+
+        <p>
+            PhotoCompress is an easy-to-use online tool that helps
+            you reduce image file sizes. Upload, crop, customize
+            and compress your images in just a few steps.
+        </p>
+
+    </div>
+
+    <div class="home-about-link">
+        <a href="/about">Discover More About Us →</a>
+    </div>
+
+</section>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

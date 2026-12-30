@@ -1,0 +1,133 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Settings</title>
+
+    <!-- Your existing CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Cropper.js CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+</head>
+
+<body>
+
+    <div class="settings-container">
+
+        <h1>Image Settings</h1>
+
+        <p>Customize your image before compression.</p>
+
+        <div class="uploaded-image-preview">
+
+            <h3>Your Uploaded Image</h3>
+
+            <img
+                id="imageToCrop"
+                src="{{ url_for('static', filename='uploads/' + image_id + '.' + extension) }}"
+                alt="Uploaded Image Preview"
+                style="max-width: 300px; max-height: 300px;"
+            >
+
+            <div class="crop-buttons">
+
+                <button type="button" id="cropButton">
+                    Crop Image
+                </button>
+
+                <button type="button" id="resetCropButton">
+                    Reset Crop
+                </button>
+
+            </div>
+
+        </div>
+
+        <h3>Select Image Quality</h3>
+
+        <form action="/compress"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input
+                type="hidden"
+                name="image_id"
+                value="{{ image_id }}"
+            >
+
+            <input
+                type="hidden"
+                name="extension"
+                value="{{ extension }}"
+            >
+
+            <input
+                type="file"
+                name="cropped_photo"
+                id="croppedPhotoInput"
+                hidden
+            >
+
+            <h3>Choose Target Image Size</h3>
+
+<div class="quality-options">
+
+    <label for="targetSize">
+        Enter desired size (KB):
+    </label>
+
+    <input
+        type="number"
+        id="targetSize"
+        name="target_size"
+        min="10"
+        max="10240"
+        value="500"
+        required
+    >
+
+    <p>Example: 50 KB, 100 KB, 500 KB or 1 MB.</p>
+
+</div>
+            <h3>Select Output Format</h3>
+
+            <div class="format-options">
+
+                <label>
+                    <input type="radio" name="format" value="JPEG" checked>
+                    JPG
+                </label>
+
+                <label>
+                    <input type="radio" name="format" value="PNG">
+                    PNG
+                </label>
+
+                <label>
+                    <input type="radio" name="format" value="WEBP">
+                    WEBP
+                </label>
+
+            </div>
+
+            <button type="submit">Compress Image</button>
+
+        </form>
+
+    </div>
+
+    <!-- Cropper.js JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+
+    <!-- Your crop JavaScript -->
+    <script src="{{ url_for('static', filename='js/crop.js') }}"></script>
+
+</body>
+</html>
